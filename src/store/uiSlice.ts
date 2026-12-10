@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
-export type PageKey = 'dashboard' | 'users' | 'ai-usage' | 'support-chats'
+export type PageKey = 'dashboard' | 'users' | 'ai-usage' | 'posts' | 'reviews' | 'support-chats'
 
 // Client-only UI state. Server data stays in TanStack Query.
 interface UiState {

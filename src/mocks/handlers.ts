@@ -4,6 +4,8 @@ import type { AiUsageRecord } from '../types/aiUsage'
 import type { AuthUser } from '../types/auth'
 import type { SupportConversationDetail, SupportConversationSummary } from '../types/support'
 import type { AnalyticsSummary } from '../types/analytics'
+import type { RecentPost } from '../types/post'
+import type { Review } from '../types/review'
 
 // In-memory mock data and auth for local development. Shapes match nodejs-service.
 // Remove once the mock is no longer needed.
@@ -20,8 +22,20 @@ const aiUsage: AiUsageRecord[] = [
 ]
 
 const supportConversations: SupportConversationSummary[] = [
-  { id: '1', customer: 'ayeaye@example.com', status: 'ended', messageCount: 6, firstMessage: 'How do I download a transcript?', createdAt: '2026-12-07T10:00:00Z', lastMessageAt: '2026-12-07T10:20:00Z' },
-  { id: '2', customer: 'Guest #14', status: 'open', messageCount: 2, firstMessage: 'Why does my video have no captions?', createdAt: '2026-12-08T08:45:00Z', lastMessageAt: '2026-12-08T08:47:00Z' },
+  { id: '1', customer: 'ayeaye@example.com', status: 'ended', satisfaction: 'satisfied', messageCount: 6, firstMessage: 'How do I download a transcript?', createdAt: '2026-12-07T10:00:00Z', lastMessageAt: '2026-12-07T10:20:00Z' },
+  { id: '2', customer: 'Guest #14', status: 'open', satisfaction: null, messageCount: 2, firstMessage: 'Why does my video have no captions?', createdAt: '2026-12-08T08:45:00Z', lastMessageAt: '2026-12-08T08:47:00Z' },
+]
+
+const recentPosts: RecentPost[] = [
+  { videoId: 'dQw4w9WgXcQ', title: 'How to Study Faster: A 10-Minute Method', channelName: 'Learning Lab', thumbnailUrl: null, viewer: { kind: 'registered', email: 'ayeaye@example.com' }, lastViewedAt: '2026-12-09T14:20:00Z' },
+  { videoId: '9bZkp7q19f0', title: 'Intro to Personal Finance', channelName: 'Money Basics', thumbnailUrl: null, viewer: { kind: 'guest', guestId: '14' }, lastViewedAt: '2026-12-09T11:05:00Z' },
+  { videoId: 'jNQXAC9IVRw', title: 'Startup Pitch Breakdown', channelName: 'Founder Talks', thumbnailUrl: null, viewer: { kind: 'registered', email: 'kyawkyaw@example.com' }, lastViewedAt: '2026-12-08T16:45:00Z' },
+]
+
+const reviews: Review[] = [
+  { id: '1', viewer: { kind: 'registered', email: 'ayeaye@example.com' }, page: 'result', youtubeVideoId: 'dQw4w9WgXcQ', rating: 5, title: 'Saved me an hour', description: 'The summary was accurate and the notes were easy to scan.', createdAt: '2026-12-09T15:00:00Z' },
+  { id: '2', viewer: { kind: 'guest', guestId: '14' }, page: 'contact', youtubeVideoId: null, rating: 2, title: 'No captions on my video', description: 'Some videos show no transcript. An error message would help.', createdAt: '2026-12-08T09:10:00Z' },
+  { id: '3', viewer: { kind: 'registered', email: 'kyawkyaw@example.com' }, page: 'result', youtubeVideoId: 'jNQXAC9IVRw', rating: 4, title: 'Good Burmese translation', description: 'Translation read naturally. Would like a copy button for the translated text.', createdAt: '2026-12-08T17:30:00Z' },
 ]
 
 const planChanges: (PlanChange & { userId: string })[] = [
@@ -117,6 +131,16 @@ export const handlers = [
     })
     user.plan = body.plan
     return HttpResponse.json(user)
+  }),
+
+  http.get(`${base}/admin/reviews`, ({ request }) => {
+    if (!hasAccessToken(request)) return unauthorized()
+    return paged(reviews)
+  }),
+
+  http.get(`${base}/admin/posts`, ({ request }) => {
+    if (!hasAccessToken(request)) return unauthorized()
+    return paged(recentPosts)
   }),
 
   http.get(`${base}/admin/support-conversations`, ({ request }) => {

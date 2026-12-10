@@ -1,0 +1,25 @@
+# Fly.io config for the TranscriptAI admin site.
+# Secret (set with `fly secrets set`, never here): API_KEY, the same value as the
+# API's API_KEY secret on transcriptai-api.
+# No always-on machine: auto_stop stops it when idle and it starts on the next request.
+
+app = "transcriptai-admin"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  API_TARGET = "https://api.transcriptai.dev"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

@@ -1,8 +1,16 @@
 import { useState } from 'react'
 import { Alert, Drawer, Spin, Table, Tag, Typography } from 'antd'
 import type { TableProps } from 'antd'
+import { LikeOutlined, DislikeOutlined } from '@ant-design/icons'
 import { useSupportConversation, useSupportConversations } from '../api/adminQueries'
 import type { SupportConversationSummary } from '../types/support'
+
+/** The customer's thumbs vote as a tag: green for satisfied, red for dissatisfied, grey when not rated. */
+function SatisfactionTag({ value }: { value: SupportConversationSummary['satisfaction'] }) {
+  if (value === 'satisfied') return <Tag color="green" icon={<LikeOutlined />}>Satisfied</Tag>
+  if (value === 'dissatisfied') return <Tag color="red" icon={<DislikeOutlined />}>Dissatisfied</Tag>
+  return <Tag>Not rated</Tag>
+}
 
 const columns: TableProps<SupportConversationSummary>['columns'] = [
   { title: 'Customer', dataIndex: 'customer', key: 'customer' },
@@ -12,6 +20,12 @@ const columns: TableProps<SupportConversationSummary>['columns'] = [
     key: 'status',
     render: (status: SupportConversationSummary['status']) =>
       status === 'open' ? <Tag color="green">Open</Tag> : <Tag>Ended</Tag>,
+  },
+  {
+    title: 'Satisfaction',
+    dataIndex: 'satisfaction',
+    key: 'satisfaction',
+    render: (value: SupportConversationSummary['satisfaction']) => <SatisfactionTag value={value} />,
   },
   { title: 'Messages', dataIndex: 'messageCount', key: 'messageCount', align: 'right' },
   {
@@ -36,6 +50,9 @@ function ConversationDrawer({ id, onClose }: { id: string | null; onClose: () =>
         <>
           <Typography.Paragraph type="secondary">
             {data.status === 'open' ? 'Open' : 'Ended'} · {data.messageCount} messages · last activity {data.lastMessageAt}
+          </Typography.Paragraph>
+          <Typography.Paragraph>
+            Satisfaction: <SatisfactionTag value={data.satisfaction} />
           </Typography.Paragraph>
           {data.messages.map((message) => (
             <div key={message.id} style={{ marginBottom: 12 }}>

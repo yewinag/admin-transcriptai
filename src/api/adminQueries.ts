@@ -6,6 +6,8 @@ export const adminQueryKeys = {
   users: ['admin', 'users'] as const,
   aiUsage: ['admin', 'ai-usage'] as const,
   supportConversations: ['admin', 'support-conversations'] as const,
+  posts: ['admin', 'posts'] as const,
+  reviews: ['admin', 'reviews'] as const,
 }
 
 export function useUsers(type: AccountType, search: string) {
@@ -29,6 +31,20 @@ export function useAiUsage() {
   return useQuery({
     queryKey: adminQueryKeys.aiUsage,
     queryFn: async () => (await adminApi.listAiUsage()).items,
+  })
+}
+
+export function useReviews() {
+  return useQuery({
+    queryKey: adminQueryKeys.reviews,
+    queryFn: async () => (await adminApi.listReviews()).items,
+  })
+}
+
+export function useRecentPosts() {
+  return useQuery({
+    queryKey: adminQueryKeys.posts,
+    queryFn: async () => (await adminApi.listRecentPosts()).items,
   })
 }
 

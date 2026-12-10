@@ -1,9 +1,11 @@
 import { Button, Layout, Menu, Space, Typography } from 'antd'
-import { CustomerServiceOutlined, DashboardOutlined, LogoutOutlined, RobotOutlined, TeamOutlined } from '@ant-design/icons'
+import { CustomerServiceOutlined, DashboardOutlined, FileTextOutlined, LogoutOutlined, RobotOutlined, StarOutlined, TeamOutlined } from '@ant-design/icons'
 import RequireAdmin from './components/RequireAdmin'
 import DashboardPage from './pages/DashboardPage'
 import UsersPage from './pages/UsersPage'
 import AiUsagePage from './pages/AiUsagePage'
+import PostsPage from './pages/PostsPage'
+import ReviewsPage from './pages/ReviewsPage'
 import SupportChatsPage from './pages/SupportChatsPage'
 import { useAppDispatch, useAppSelector } from './store/hooks'
 import { logout } from './store/authSlice'
@@ -15,6 +17,8 @@ const menuItems = [
   { key: 'dashboard', icon: <DashboardOutlined />, label: 'Dashboard' },
   { key: 'users', icon: <TeamOutlined />, label: 'Users' },
   { key: 'ai-usage', icon: <RobotOutlined />, label: 'AI Usage' },
+  { key: 'posts', icon: <FileTextOutlined />, label: 'Posts' },
+  { key: 'reviews', icon: <StarOutlined />, label: 'Reviews' },
   { key: 'support-chats', icon: <CustomerServiceOutlined />, label: 'Support Chats' },
 ]
 
@@ -22,6 +26,8 @@ const pageTitles: Record<PageKey, string> = {
   dashboard: 'Dashboard',
   users: 'Users',
   'ai-usage': 'AI Usage',
+  posts: 'Posts',
+  reviews: 'Reviews',
   'support-chats': 'Support Chats',
 }
 
@@ -33,6 +39,10 @@ function renderPage(key: PageKey) {
       return <UsersPage />
     case 'ai-usage':
       return <AiUsagePage />
+    case 'posts':
+      return <PostsPage />
+    case 'reviews':
+      return <ReviewsPage />
     case 'support-chats':
       return <SupportChatsPage />
   }

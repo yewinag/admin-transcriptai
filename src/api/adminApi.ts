@@ -4,6 +4,8 @@ import type { AccountRow, AccountType, AdminUser, AdminUserDetail, PagedResult, 
 import type { AiUsageRecord } from '../types/aiUsage'
 import type { SupportConversationDetail, SupportConversationSummary } from '../types/support'
 import type { AnalyticsSummary } from '../types/analytics'
+import type { RecentPost } from '../types/post'
+import type { Review } from '../types/review'
 
 const accessToken = () => store.getState().auth.accessToken ?? undefined
 
@@ -29,6 +31,12 @@ export const adminApi = {
       body: JSON.stringify({ plan, note: note || undefined }),
       token: accessToken(),
     }),
+
+  listReviews: (limit = 100) =>
+    apiFetch<PagedResult<Review>>(`/admin/reviews?limit=${limit}`, { token: accessToken() }),
+
+  listRecentPosts: (limit = 100) =>
+    apiFetch<PagedResult<RecentPost>>(`/admin/posts?limit=${limit}`, { token: accessToken() }),
 
   listSupportConversations: (limit = 100) =>
     apiFetch<PagedResult<SupportConversationSummary>>(`/admin/support-conversations?limit=${limit}`, {

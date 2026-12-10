@@ -2,6 +2,8 @@ export interface SupportConversationSummary {
   id: string
   customer: string
   status: 'open' | 'ended'
+  /** The customer's thumbs vote, or null when they have not voted. */
+  satisfaction: 'satisfied' | 'dissatisfied' | null
   messageCount: number
   firstMessage: string | null
   createdAt: string
